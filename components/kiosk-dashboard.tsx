@@ -72,7 +72,19 @@ export function KioskDashboard() {
     setIsSessionActive(true);
   };
 
-  const handleStopSession = () => {
+  const handleStopSession = async () => {
+    try {
+      let response = await fetch('https://jeramy-silty-stasia.ngrok-free.dev/api/close-qr', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ type:  sessionType }),
+      })
+
+      let result = await response.json()
+
+    } catch (error) {
+      
+    }
     setIsSessionActive(false);
     setActivities([]);
   };
