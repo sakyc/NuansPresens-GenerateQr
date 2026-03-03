@@ -16,7 +16,7 @@ export function QRCodeDisplay({ sessionType }: QRCodeDisplayProps) {
   useEffect(() => {
     const GenerateQR =  async () => {
       try {
-        let response = await fetch('http://localhost:2000/api/generate-qr', {
+        let response = await fetch('https://jeramy-silty-stasia.ngrok-free.dev/api/generate-qr', { 
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({ type: sessionType }),
@@ -28,7 +28,7 @@ export function QRCodeDisplay({ sessionType }: QRCodeDisplayProps) {
       } catch (error) {
         console.error("Error generating QR code:", error);
       }
-    }
+    } 
 
     GenerateQR();
     const countdownInterval = setInterval(() => {
